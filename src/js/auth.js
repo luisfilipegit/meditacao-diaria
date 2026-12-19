@@ -134,3 +134,14 @@ function finishMeditation() {
     showScreen('profile-screen');
     updateProfileUI();
 }
+/* função para atualizar o nome de usuario na carta de jesus */
+function atualizarNomeNaCarta(nome) {
+  const nomeLimpo = (nome || '').trim();
+
+  document.querySelectorAll('.carta-user-name').forEach((el) => {
+    if (el.dataset.padrao === undefined) {
+      el.dataset.padrao = el.textContent;
+    }
+    el.textContent = nomeLimpo || el.dataset.padrao;
+  });
+}
