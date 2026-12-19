@@ -73,10 +73,12 @@ function logout() {
     document.getElementById('username').value = '';
     document.getElementById('password').value = '';
     showScreen('login-screen');
+    atualizarNomeNaCarta('');
 }
 
 function updateProfileUI() {
     document.getElementById('user-display-name').innerText = currentUser;
+    atualizarNomeNaCarta(currentUser);
     let db = JSON.parse(localStorage.getItem('meditaUsers'));
     let userData = db[currentUser];
 
